@@ -1,0 +1,13 @@
+id = "direct-basic"
+name = "Direct Basic"
+target = "direct"
+engine = "sequential"
+timeout_ms = 250
+
+[[rules]]
+input = ["_sc017"]
+output = ["k"]
+
+[[rules]]
+input = ["_sc026", "_sc033"]
+output = ["n", "a", "n", "n"]

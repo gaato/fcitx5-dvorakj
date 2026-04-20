@@ -1,0 +1,17 @@
+id = "dvorakjp"
+name = "DvorakJP"
+target = "japanese"
+engine = "sequential"
+timeout_ms = 250
+
+[[rules]]
+input = ["_sc017"]
+output = ["c"]
+
+[[rules]]
+input = ["_sc017", "_sc010"]
+output = ["BackSpace", "k", "a", "i"]
+
+[[rules]]
+input = ["_sc017", "_sc014"]
+output = ["BackSpace", "k", "y"]
