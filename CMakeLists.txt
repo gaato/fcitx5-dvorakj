@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+include(GNUInstallDirs)
 include(CTest)
 
 find_package(tomlplusplus CONFIG REQUIRED)
@@ -22,7 +23,7 @@ endif()
 set(LAYOUTREWRITE_SOURCE_PROFILE_DIR
     "${CMAKE_CURRENT_SOURCE_DIR}/data/profiles")
 set(LAYOUTREWRITE_INSTALL_PROFILE_DIR
-    "${CMAKE_INSTALL_FULL_DATADIR}/fcitx5/layoutrewrite/profiles")
+    "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_DATADIR}/fcitx5/layoutrewrite/profiles")
 
 configure_file(
     "${CMAKE_CURRENT_SOURCE_DIR}/src/config/build_config.h.in"
@@ -86,11 +87,12 @@ if(Fcitx5Core_FOUND AND Fcitx5Config_FOUND AND Fcitx5Utils_FOUND)
             Fcitx5::Config
             Fcitx5::Utils)
 
-    install(TARGETS layoutrewrite DESTINATION "${FCITX_INSTALL_ADDONDIR}")
+    install(TARGETS layoutrewrite
+            DESTINATION "${CMAKE_INSTALL_LIBDIR}/fcitx5")
     install(FILES src/layoutrewrite.conf
-            DESTINATION "${FCITX_INSTALL_PKGDATADIR}/addon")
+            DESTINATION "${CMAKE_INSTALL_DATADIR}/fcitx5/addon")
     install(FILES data/profiles/dvorakjp.toml data/profiles/direct-basic.toml
-            DESTINATION "${FCITX_INSTALL_PKGDATADIR}/layoutrewrite/profiles")
+            DESTINATION "${CMAKE_INSTALL_DATADIR}/fcitx5/layoutrewrite/profiles")
 else()
     message(WARNING
         "Fcitx5 development packages were not found via CMake. "
